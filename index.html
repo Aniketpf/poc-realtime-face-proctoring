@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Proctoring PoC - MediaPipe Head Pose</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Realtime Head-Pose Proctoring - PoC</h1>
+        <p class="subtitle">
+          MediaPipe FaceLandmarker (built-in head pose) &middot; runs entirely in the browser, nothing is sent anywhere
+        </p>
+      </header>
+
+      <div id="warning-banner" class="warning-banner hidden" role="alert"></div>
+
+      <main class="layout">
+        <section class="video-panel">
+          <div class="video-wrapper" id="video-wrapper">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="status-overlay" class="status-overlay">Requesting camera access&hellip;</div>
+          </div>
+          <div class="readout" id="readout">
+            <div class="readout-item">
+              <span class="readout-label">Faces</span>
+              <span class="readout-value" id="readout-faces">-</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">Yaw</span>
+              <span class="readout-value" id="readout-yaw">-</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">Pitch</span>
+              <span class="readout-value" id="readout-pitch">-</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">Roll</span>
+              <span class="readout-value" id="readout-roll">-</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">Detect (ms)</span>
+              <span class="readout-value" id="readout-latency">-</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="panel-block">
+            <h2>Tuning controls</h2>
+            <div class="controls" id="controls"></div>
+          </section>
+
+          <section class="panel-block">
+            <h2>Violation log</h2>
+            <div class="log-actions">
+              <button id="export-log" class="secondary-button">Export JSON</button>
+              <button id="clear-log" class="secondary-button">Clear</button>
+              <span class="log-count" id="log-count">0 logged</span>
+            </div>
+            <ul id="violation-log" class="violation-log"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
